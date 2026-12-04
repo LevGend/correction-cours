@@ -289,7 +289,8 @@ function ConvertBlocks([string[]]$lines, [bool]$top) {
       & $flush
       $items = New-Object System.Collections.ArrayList
       while ($i -lt $lines.Count -and $lines[$i] -match '^(\s*)([-*]|\d+\.)\s+(.*)$') {
-        [void]$items.Add(@{ indent = $Matches[1].Replace("`t", '    ').Length; ordered = ($Matches[2] -match '\d'); text = $Matches[3] })
+        $liInd = $Matches[1].Replace("`t", '    ').Length; $liMark = $Matches[2]; $liTxt = $Matches[3]   # -match ecrase $Matches : tout lire avant
+        [void]$items.Add(@{ indent = $liInd; ordered = ($liMark -match '\d'); text = $liTxt })
         $i++
       }
       [void]$sb.Append((ListHtml $items))
